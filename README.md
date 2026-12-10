@@ -63,6 +63,8 @@ dsh plugin --profile web add github:planeHoles/lexi-strike
 
 误击或漏网之后，提示卡上会出现 **拆解这个词**：点开是一张 Word Lab 强化卡，战场同时冻结。
 
+![Word Lab 强化卡](docs/preview-lab.png)
+
 - **释义与用法**：英文释义；没有英文释义的词，按词性给一条用法提示（介词怎么接、动词要注意什么），外加考试归属（IELTS / TOEIC）
 - **词形变化**：过去式、过去分词、现在分词、复数、比较级等，点一下朗读；还有同根词
 - **经典例句**：Tatoeba 英中对照例句，命中词高亮，可朗读
@@ -70,6 +72,8 @@ dsh plugin --profile web add github:planeHoles/lexi-strike
 - 词频条：显示该词在 COCA 语料里的排名和百分位（`#180 前 1.8%`），条越长词越常用
 
 进度、掌握度、错题本都会随即更新；`Esc` 或 **回到战场** 随时关闭，继续打。
+
+![拼完这张卡](docs/preview-spell.png)
 
 ## 题库与进度
 
