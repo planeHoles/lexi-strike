@@ -5,6 +5,8 @@
     const ITEMS_BY_ID = {};
 
     // Line format: word \t ipa \t pos \t zh \t rank \t tagbits (1 ielts, 2 toeic, ...).
+    // ECDICT marks stress with an ASCII apostrophe; renderers want the real IPA stress mark.
+    const fixIpa = (s) => String(s || '').replace(/'/g, 'ˈ').replace(/:/g, 'ː');
     const WORDS = [];
     for (const line of RAW_WORDS.split('\n')) {
       if (!line) continue;
@@ -15,7 +17,7 @@
       if (bits & 1) decks.push('ielts');
       if (bits & 2) decks.push('toeic');
       WORDS.push({
-        en: f[0], ipa: f[1], pos: f[2], zh: f[3], rank: Number(f[4]) || 99999,
+        en: f[0], ipa: fixIpa(f[1]), pos: f[2], zh: f[3], rank: Number(f[4]) || 99999,
         decks, basic: (Number(f[4]) || 99999) < 1000,
       });
     }
@@ -43,7 +45,7 @@
     function addItems(deck, type, rows) {
       for (const r of rows) {
         const it = type === 'word'
-          ? { en: r[0], ipa: r[1], pos: r[2], zh: r[3], decks: [deck] }
+          ? { en: r[0], ipa: fixIpa(r[1]), pos: r[2], zh: r[3], decks: [deck] }
           : { en: r[0], zh: r[1], decks: [deck] };
         it.id = deck + ':' + type + ':' + it.en;
         it.deck = deck;

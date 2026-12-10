@@ -46,8 +46,10 @@
         tipPron: '代词：注意主格/宾格，以及所指对象是否明确。',
         tipNum: '数词：基数词表数量，序数词表顺序。',
         tipPart: '构词成分：与词根组合成词，含义随搭配变化。',
-        labNoExample: 'Tatoeba 语料里暂时没有这个词的例句，先记住释义和词形。',
+        labNoExample: '这个词暂时没有例句，先记住释义和词形。',
         labSkip: '回到战场', labDone: '强化完成', labPass: '✓ 记住了，掌握度 +1', labSpeak: '朗读',
+        labF3: '三单', labFp: '过去式', labFd: '过去分词', labFi: '现在分词',
+        labFs: '复数', labFr: '比较级', labFt: '最高级',
       },
       en: {
         tabTitle: 'Lexi Strike',
@@ -83,7 +85,7 @@
         frozen: 'FROZEN', scanned: 'DISTRACTORS REMOVED',
         newBest: 'NEW BEST', total: 'ITEMS', drillTag: 'MISTAKE DRILL',
         labOpen: 'BREAK IT DOWN',
-        labKicker: 'WORD LAB',
+        labKicker: 'WORD LAB · DRILL',
         labMeaning: 'MEANING & USAGE', labUsage: 'FORMS', labExample: 'EXAMPLE',
         labRank: 'FREQ', labPct: 'TOP {n}%', labKin: 'WORD FAMILY', labSpell: 'SPELL IT BACK', labSpellHint: 'Tap the letters in order',
         tipN: 'Noun: countability sets the article and plural; mind its prepositions.',
@@ -95,8 +97,10 @@
         tipPron: 'Pronoun: watch case (subject / object) and the referent.',
         tipNum: 'Numeral: cardinal for quantity, ordinal for order.',
         tipPart: 'Word part: combines with roots; the meaning shifts with the partner.',
-        labNoExample: 'No example sentence in the Tatoeba corpus for this word yet.',
+        labNoExample: 'No example sentence for this word yet — lock in the meaning and forms.',
         labSkip: 'BACK TO BATTLE', labDone: 'LOCKED IN', labPass: '✓ Recalled — mastery +1', labSpeak: 'Speak',
+        labF3: '3rd', labFp: 'past', labFd: 'pp.', labFi: '-ing',
+        labFs: 'plural', labFr: 'comparative', labFt: 'superlative',
       },
     };
     const fallbackLang = (typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '')) ? 'zh' : 'en';

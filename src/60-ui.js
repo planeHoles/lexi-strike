@@ -80,7 +80,8 @@
 .lx-toast-zh { margin-top: 5px; font-size: 14px; color: var(--ink); }
 .lx-toast-sub { margin-top: 5px; font: 500 11.5px/1.25 var(--mono); color: #b4c6dc; }
 .lx-toast.wrong .lx-toast-en { text-decoration: line-through; text-decoration-thickness: 1.5px; }
-.lx-toast-right { margin-top: 7px; font: 700 13px/1.2 var(--mono); color: var(--mint); }
+.lx-toast-right { margin-top: 8px; display: flex; align-items: baseline; justify-content: center; gap: 8px; font: 700 9.5px/1 var(--display); letter-spacing: .2em; color: rgba(109,255,176,.8); }
+.lx-toast-right b { font: 700 20px/1.15 var(--mono); letter-spacing: 0; color: var(--mint); text-shadow: 0 0 16px rgba(109,255,176,.55); overflow-wrap: anywhere; }
 .lx-toast-ic { width: 18px; height: 18px; flex: none; color: var(--cyan); }
 .lx-toast-ic svg { width: 100%; height: 100%; display: block; }
 .lx-toast.info .lx-toast-en { margin-top: 0; font: 700 15px/1 var(--display); letter-spacing: .2em; color: var(--cyan); text-shadow: none; }
@@ -180,12 +181,12 @@
 .lx-lab-k i { width: 16px; height: 1px; background: var(--mint); opacity: .6; }
 .lx-lab-word { margin-top: 9px; display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
 .lx-lab-word b { font: 700 clamp(27px, 7.4cqw, 38px)/1 var(--mono); letter-spacing: -.01em; color: #fff; text-shadow: 0 0 22px rgba(109,255,176,.5); word-break: break-word; }
-.lx-lab-word em { font: 500 12.5px/1.4 var(--mono); font-style: normal; color: #a8bcd4; padding-bottom: 3px; }
+.lx-lab-word em { font: 500 12.5px/1.4 var(--mono); font-style: normal; letter-spacing: 0; color: #a8bcd4; padding-bottom: 3px; }
 .lx-lab-zh { margin-top: 7px; font-size: 17px; line-height: 1.35; font-weight: 600; color: #eaf6ff; }
 .lx-lab-rank { margin-top: 11px; display: flex; align-items: center; gap: 8px; font: 700 9px/1 var(--display); letter-spacing: .2em; color: var(--dim); }
 .lx-lab-num { color: #cfe6ff; }
 .lx-lab-pct { letter-spacing: .12em; color: rgba(130,150,184,.9); }
-.lx-lab-bar { position: relative; flex: 1; min-width: 40px; height: 4px; background: rgba(130,150,184,.2); overflow: hidden; }
+.lx-lab-bar { position: relative; flex: 1; min-width: 40px; height: 4px; background: repeating-linear-gradient(90deg, rgba(130,150,184,.2) 0 calc(25% - 1px), rgba(130,150,184,.42) calc(25% - 1px) 25%); overflow: hidden; }
 .lx-lab-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--mint), var(--cyan)); box-shadow: 0 0 10px rgba(109,255,176,.6); }
 .lx-lab-sec { margin-top: 13px; padding-top: 11px; border-top: 1px solid rgba(61,242,255,.12); animation: lx-rise .45s both; }
 .lx-lab-sec:nth-of-type(3) { animation-delay: .06s; }
@@ -204,11 +205,17 @@
 .lx-lab-chip.say svg { width: 13px; height: 13px; display: block; }
 .lx-lab-chip.say:hover { background: rgba(109,255,176,.22) !important; box-shadow: 0 0 14px rgba(109,255,176,.45); }
 .lx-lab-spell { margin-top: 12px; padding: 11px 11px 12px; background: rgba(6,14,30,.7); border: 1px solid rgba(109,255,176,.26); }
-.lx-lab-slot { display: flex; flex-wrap: wrap; gap: 5px; min-height: 30px; }
-.lx-lab-slot i { display: grid; place-items: center; min-width: 22px; height: 30px; padding: 0 5px; font: 700 15px/1 var(--mono); font-style: normal; color: #06121c; background: var(--mint); clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); animation: lx-pop .18s both; }
-.lx-lab-slot i.ghost { color: rgba(130,150,184,.5); background: rgba(130,150,184,.12); }
-.lx-lab-bank { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
-.lx-lab-tile { pointer-events: auto; min-width: 30px; height: 34px; padding: 0 8px; display: grid; place-items: center; font: 700 15px/1 var(--mono); color: #eaf6ff !important; background: rgba(16,30,56,.95) !important; border: 1px solid rgba(130,150,184,.4) !important; transition: transform .12s, border-color .12s, opacity .12s; }
+.lx-lab-h.cnt::after { display: none; }
+.lx-lab-h.cnt i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(61,242,255,.35), transparent); }
+.lx-lab-cnt { font: 700 9.5px/1 var(--display) !important; letter-spacing: .16em !important; color: rgba(130,150,184,.95) !important; }
+.lx-lab-cnt.ok { color: var(--mint) !important; }
+.lx-lab-slot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 32px; }
+.lx-lab-slot i { display: grid; place-items: center; width: 30px; height: 32px; font: 700 15px/1 var(--mono); font-style: normal; color: #06121c; background: var(--mint); border: 1px solid transparent; clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); animation: lx-pop .18s both; }
+.lx-lab-slot i.ghost, .lx-lab-slot i.now { background: rgba(10,20,40,.85); color: rgba(130,150,184,.55); border-color: rgba(130,150,184,.42); }
+.lx-lab-slot i.now { border-color: var(--mint); color: var(--mint); background: rgba(109,255,176,.1); box-shadow: inset 0 0 12px rgba(109,255,176,.18); }
+.lx-lab-slot i.now::after { content: ''; width: 12px; height: 2px; background: var(--mint); box-shadow: 0 0 8px rgba(109,255,176,.8); animation: lx-pulse2 1.1s infinite; }
+.lx-lab-bank { margin-top: 9px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.lx-lab-tile { pointer-events: auto; width: 30px; height: 34px; padding: 0; display: grid; place-items: center; font: 700 15px/1 var(--mono); color: #eaf6ff !important; background: rgba(16,30,56,.95) !important; border: 1px solid rgba(130,150,184,.4) !important; transition: transform .12s, border-color .12s, opacity .12s; }
 .lx-lab-tile:hover { border-color: var(--mint) !important; transform: translateY(-2px); }
 .lx-lab-tile.used { opacity: .18; pointer-events: none; }
 .lx-lab-tile.bad { animation: lx-shake .3s; border-color: var(--magenta) !important; color: var(--magenta) !important; }
@@ -220,7 +227,7 @@
 .lx-lab-btn { pointer-events: auto; padding: 9px 15px; font: 700 11px/1 var(--display) !important; letter-spacing: .18em; color: var(--ink) !important; border: 1px solid rgba(130,150,184,.36) !important; background: rgba(8,16,32,.8) !important; }
 .lx-lab-btn.pri { color: #03121a !important; background: linear-gradient(180deg, #b6ffd6, #6dffb0) !important; border-color: transparent !important; }
 .lx-lab-btn:hover { border-color: var(--mint) !important; color: #fff !important; }
-.lx-lab-done { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(3,8,16,.82); animation: lx-fade .2s both; }
+.lx-lab-done { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(3,8,16,.95); backdrop-filter: blur(3px); animation: lx-fade .2s both; }
 .lx-lab-done div { text-align: center; animation: lx-pop .3s both; }
 .lx-lab-done b { display: block; font: 700 22px/1 var(--display); letter-spacing: .3em; color: var(--mint); text-shadow: 0 0 22px rgba(109,255,176,.7); }
 .lx-lab-done span { display: block; margin-top: 9px; font-size: 12px; color: #c9d8ea; }
@@ -229,7 +236,8 @@
   .lx-lab-card { padding: 13px 12px 12px; }
   .lx-lab-zh { font-size: 15px; }
   .lx-lab-ex { font-size: 13px; }
-  .lx-lab-slot i, .lx-lab-tile { min-width: 26px; height: 30px; font-size: 14px; }
+  .lx-lab-slot, .lx-lab-bank { gap: 4px; }
+  .lx-lab-slot i, .lx-lab-tile { width: 26px; height: 30px; font-size: 14px; }
 }
 @container (max-width: 356px) { .lx-lab-pct { display: none; } }
 
@@ -322,7 +330,7 @@
         h('div', { className: 'lx-toast-en' }, t.en),
         t.zh ? h('div', { className: 'lx-toast-zh' }, t.zh) : null,
         t.sub ? h('div', { className: 'lx-toast-sub' }, t.sub) : null,
-        t.right ? h('div', { className: 'lx-toast-right' }, tr('answer') + '  ' + t.right) : null,
+        t.right ? h('div', { className: 'lx-toast-right' }, h('span', null, tr('answer')), h('b', null, t.right)) : null,
         canLab ? h('div', null, h('button', { className: 'lx-toast-lab', onClick: () => act.openLab(snap.failId) }, h(Icon, { d: ICON.spark }), tr('labOpen'))) : null);
     }
     function Hud({ snap, act, hudRef }) {
@@ -366,7 +374,7 @@
         snap.banner ? h('div', { className: 'lx-banner', key: 'b' + snap.banner.seq }, h('span', null, tr('waveBanner', { n: String(snap.banner.n).padStart(2, '0') }))) : null,
       );
     }
-    const LAB_LABEL = { 3: '三单', p: '过去式', d: '过去分词', i: '现在分词', s: '复数', r: '比较级', t: '最高级' };
+    const LAB_LABEL = { 3: 'labF3', p: 'labFp', d: 'labFd', i: 'labFi', s: 'labFs', r: 'labFr', t: 'labFt' };
     const POS_TIP = { n: 'tipN', vt: 'tipV', vi: 'tipV', v: 'tipV', a: 'tipA', adj: 'tipA', adv: 'tipAdv', prep: 'tipPrep', conj: 'tipConj', pron: 'tipPron', num: 'tipNum', pl: 'tipPart', pref: 'tipPart', aux: 'tipPart' };
     const posTip = (pos) => tr(POS_TIP[String(pos || '').toLowerCase().split('.')[0].trim()] || 'tipPart');
     function Lab({ snap, act }) {
@@ -389,9 +397,9 @@
         const i = pair.indexOf(':');
         return { k: pair.slice(0, i), v: pair.slice(i + 1) };
       });
-      const rankPct = lab.rank && lab.total ? clamp(Math.round(100 - (lab.rank / lab.total) * 100), 3, 100) : (lab.rank ? 100 : 0);
-      const rankTop = lab.rank && lab.total ? (lab.rank / lab.total) * 100 : 0;
-      const topTxt = rankTop < 1 ? rankTop.toFixed(1) : String(Math.round(rankTop));
+      const rankPct = lab.rank && lab.total ? clamp(Math.round(100 - (Math.min(lab.rank, lab.total) / lab.total) * 100), 3, 100) : (lab.rank ? 100 : 0);
+      const rankTop = lab.rank && lab.total ? Math.min(100, (lab.rank / lab.total) * 100) : 0;
+      const topTxt = rankTop < 10 ? rankTop.toFixed(1) : String(Math.round(rankTop));
       const tap = (tile, i) => {
         if (used[i] || done) return;
         if (lab.letters[idx] === tile.ch) {
@@ -420,20 +428,20 @@
           h('div', { className: 'lx-lab-word' },
             h('b', null, lab.en),
             lab.ipa ? h('em', null, [lab.pos, '/' + lab.ipa + '/'].filter(Boolean).join(' ')) : (lab.pos ? h('em', null, lab.pos) : null),
-            h('button', { className: 'lx-lab-chip say', onClick: () => act.speak(lab.en), title: tr('labSpeak'), 'aria-label': tr('labSpeak') }, h(Icon, { d: ICON.voice }))),
+            h('button', { className: 'lx-lab-chip say', onClick: () => act.speak(lab.en), title: tr('labSpeak'), 'aria-label': tr('labSpeak') }, h(Icon, { d: ICON.sound }))),
           h('div', { className: 'lx-lab-zh' }, lab.zh),
           lab.rank ? h('div', { className: 'lx-lab-rank' },
             h('span', null, tr('labRank')),
             h('span', { className: 'lx-lab-bar', title: '#' + lab.rank + (lab.total ? ' / ' + lab.total : '') }, h('i', { style: { width: rankPct + '%' } })),
             h('span', { className: 'lx-lab-num' }, '#' + lab.rank),
-            lab.total ? h('span', { className: 'lx-lab-pct' }, tr('labPct', { n: topTxt })) : null) : null,
+            lab.total && lab.rank <= lab.total ? h('span', { className: 'lx-lab-pct' }, tr('labPct', { n: topTxt })) : null) : null,
           h('div', { className: 'lx-lab-sec' },
             h('div', { className: 'lx-lab-h' }, tr('labMeaning')),
             h('div', { className: 'lx-lab-p' }, lab.def || posTip(lab.pos)),
             h('div', { className: 'lx-lab-chips' }, (lab.decks || []).map((d) => h('span', { className: 'lx-lab-chip', key: d }, d === 'ielts' ? 'IELTS' : d === 'toeic' ? 'TOEIC' : tr('deckExam'))))),
           (forms.length || (lab.kin && lab.kin.length)) ? h('div', { className: 'lx-lab-sec' },
             h('div', { className: 'lx-lab-h' }, tr('labUsage')),
-            forms.length ? h('div', { className: 'lx-lab-chips' }, forms.map((f) => h('button', { className: 'lx-lab-chip', key: f.k + f.v, onClick: () => act.speak(f.v) }, h('b', null, LAB_LABEL[f.k] || f.k), f.v))) : null,
+            forms.length ? h('div', { className: 'lx-lab-chips' }, forms.map((f) => h('button', { className: 'lx-lab-chip', key: f.k + f.v, onClick: () => act.speak(f.v) }, h('b', null, tr(LAB_LABEL[f.k] || 'labFs')), f.v))) : null,
             lab.kin && lab.kin.length ? h('div', { className: 'lx-lab-p' }, tr('labKin') + ' ' + lab.kin.join(' · ')) : null) : null,
           h('div', { className: 'lx-lab-sec' },
             h('div', { className: 'lx-lab-h' }, tr('labExample')),
@@ -443,10 +451,13 @@
                 h('div', { className: 'lx-lab-exz' }, lab.exzh))
               : h('div', { className: 'lx-lab-p' }, tr('labNoExample'))),
           h('div', { className: 'lx-lab-spell' },
-            h('div', { className: 'lx-lab-h' }, tr('labSpell')),
+            h('div', { className: 'lx-lab-h cnt' },
+              h('span', null, tr('labSpell')),
+              h('i'),
+              h('span', { className: 'lx-lab-cnt' + (done ? ' ok' : '') }, Math.min(idx, lab.letters.length) + '/' + lab.letters.length)),
             h('div', { className: 'lx-lab-slot' }, lab.letters.map((ch, i) => (i < idx
-              ? h('i', { key: i }, ch)
-              : h('i', { key: i, className: 'ghost' }, '·')))),
+              ? h('i', { key: i, className: 'on' }, ch)
+              : h('i', { key: i, className: i === idx && !done ? 'now' : 'ghost' }, '·')))),
             h('div', { className: 'lx-lab-bank' }, tiles.map((tile, i) => h('button', {
               key: tile.k,
               className: 'lx-lab-tile' + (used[i] ? ' used' : '') + (wrong === i ? ' bad' : ''),
