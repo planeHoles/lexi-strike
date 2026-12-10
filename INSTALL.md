@@ -93,4 +93,4 @@ localStorage.removeItem('lexi-strike/v1')
 
 ## 七、许可
 
-题库为本仓库手工整理，代码可自由取用。如需正式授权条款，请在该仓库补充 `LICENSE` 文件。
+[MIT](LICENSE) © 2026 planeHoles。题库为本仓库手工整理，同样以 MIT 授权；可自由使用、修改、再分发，保留版权与许可声明即可。

@@ -2,6 +2,7 @@
   "name": "@local/lexi-strike",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Lexi Strike: an IELTS / TOEIC vocabulary shooter in the DSH right sidebar",
   "type": "module",
   "exports": {
@@ -10,7 +11,7 @@
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "README.md", "INSTALL.md", "docs", "icon.svg"],
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "README.md", "INSTALL.md", "LICENSE", "docs", "icon.svg"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {

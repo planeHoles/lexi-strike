@@ -12,13 +12,33 @@
 
 ## 安装
 
+要求：DSH 0.2.x，界面带**右侧边栏**（`@deepseek-ai/dsh-web-app` 自带），有 `git`。
+
 ```bash
+# 1. 装进你的 profile（profile 名默认是 web，按需替换）
 dsh plugin --profile web add github:planeHoles/lexi-strike
+
+# 2. 重启 dsh，然后刷新浏览器页面
 ```
 
-然后把 `@local/lexi-strike` 加进该 profile `package.json` 的 `dsh.profile.bundles` 数组，刷新页面即可。
+```jsonc
+// 3. 确认 profile 的 package.json 里有这一项（通常第 1 步会自动写入；没有就手加，保持 UTF-8 无 BOM）
+//    Windows: %USERPROFILE%\.dsh\profiles\web\package.json
+//    macOS/Linux: ~/.dsh/profiles/web/package.json
+"dsh": { "profile": { "bundles": [
+  "@deepseek-ai/dsh-base",
+  "@deepseek-ai/dsh-web-app",
+  "@local/lexi-strike"
+] } }
+```
 
-完整步骤（含本地开发、卸载、常见问题）见 **[INSTALL.md](INSTALL.md)**。
+4. 打开右侧边栏 → 点顶部 `+`（新标签页）→ 选 **词击 Lexi Strike**。
+
+已在全新的空 profile 上实测：装完启动，侧栏入口出现，游戏可正常进入。
+
+- 卸载：从 `dsh.profile.bundles` 删掉 `"@local/lexi-strike"`，再 `dsh plugin --profile web remove @local/lexi-strike`。
+- 更新：重跑一次 `dsh plugin --profile web add github:planeHoles/lexi-strike`，重启并刷新。
+- 更多细节（本地开发、常见问题、BOM 报错等）见 **[INSTALL.md](INSTALL.md)**。
 
 ## 玩法
 
@@ -64,4 +84,4 @@ build.mjs           拼接构建
 
 ## 许可
 
-题库为本项目手工整理。如需正式授权条款，请补充 LICENSE 文件。
+[MIT](LICENSE) © 2026 planeHoles。题库为本项目手工整理，同样以 MIT 授权。
