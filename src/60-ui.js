@@ -105,6 +105,8 @@
 .lx-types { margin-top: 10px; display: flex; gap: 8px; animation: lx-rise .55s .34s both; }
 .lx-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 12px; letter-spacing: .08em; color: rgba(61,242,255,.85) !important; border: 1px solid rgba(61,242,255,.4) !important; background: rgba(5,11,24,.5) !important; transition: all .15s; }
 .lx-chip.on { color: var(--cyan) !important; font-weight: 600; background: rgba(61,242,255,.18) !important; border-color: var(--cyan) !important; box-shadow: inset 0 0 12px rgba(61,242,255,.16); }
+.lx-chip.opt { color: rgba(168,188,212,.9) !important; border-color: rgba(130,150,184,.45) !important; border-style: dashed !important; }
+.lx-chip.opt.on { color: var(--cyan) !important; border-style: solid !important; border-color: var(--cyan) !important; background: rgba(61,242,255,.18) !important; }
 .lx-chip svg { width: 11px; height: 11px; }
 .lx-start { margin-top: 20px; position: relative; padding: 14px 40px 14px 46px; font: 700 17px/1 var(--display) !important; letter-spacing: .3em; color: #03121a !important; background: linear-gradient(180deg, #b6fbff, #3df2ff 55%, #17c3dc) !important; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); filter: drop-shadow(0 0 14px rgba(61,242,255,.65)); animation: lx-rise .55s .4s both, lx-pulse 1.9s ease-in-out 1s infinite; }
 .lx-start small { display: block; margin-top: 6px; font: 700 11px/1 var(--display); letter-spacing: .22em; color: rgba(6,34,48,.9); }
@@ -165,6 +167,72 @@
 .lx-empty { padding: 14px 0 6px; font-size: 12px; color: var(--mint); }
 @container (max-width: 430px) { .lx-btns2 { flex-direction: column; } .lx-btn { flex: none; } .lx-row, .lx-row.np { grid-template-columns: 1fr auto; gap: 2px 10px; } .lx-row b { grid-column: 1 / -1; } .lx-row span { text-align: left; } }
 
+/* ───── Word Lab: the reinforcement card that opens after a miss ───── */
+.lx-toast-lab { pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 13px 7px 11px; font: 700 11.5px/1 var(--display); letter-spacing: .16em; color: #04130c !important; background: linear-gradient(180deg, #b6ffd6, #6dffb0 60%, #3fd98a) !important; border: 0 !important; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+.lx-toast-lab svg { width: 13px; height: 13px; }
+.lx-toast-lab:hover { filter: brightness(1.12); }
+
+.lx-lab { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 14px 12px; background: radial-gradient(120% 90% at 50% 0%, rgba(24,40,86,.9), rgba(3,6,14,.96) 70%); backdrop-filter: blur(6px); animation: lx-fade .22s both; }
+.lx-lab-card { position: relative; width: min(100%, 460px); max-height: 100%; overflow: auto; padding: 16px 16px 14px; background: linear-gradient(180deg, rgba(10,20,44,.97), rgba(4,9,20,.98)); border: 1px solid rgba(109,255,176,.42); box-shadow: 0 30px 80px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.07); clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); animation: lx-lab-in .42s cubic-bezier(.2,.9,.2,1) both; scrollbar-width: thin; }
+.lx-lab-orbit { position: absolute; left: 50%; top: -60px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; border: 1px dashed rgba(109,255,176,.18); animation: lx-spin 32s linear infinite; pointer-events: none; }
+.lx-lab-orbit::after { content: ''; position: absolute; inset: 34px; border-radius: 50%; border: 1px solid rgba(61,242,255,.14); }
+.lx-lab-k { display: flex; align-items: center; gap: 7px; font: 700 9px/1 var(--display); letter-spacing: .3em; color: var(--mint); }
+.lx-lab-k i { width: 16px; height: 1px; background: var(--mint); opacity: .6; }
+.lx-lab-word { margin-top: 9px; display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.lx-lab-word b { font: 700 clamp(27px, 7.4cqw, 38px)/1 var(--mono); letter-spacing: -.01em; color: #fff; text-shadow: 0 0 22px rgba(109,255,176,.5); word-break: break-word; }
+.lx-lab-word em { font: 500 12.5px/1.4 var(--mono); font-style: normal; color: #a8bcd4; padding-bottom: 3px; }
+.lx-lab-zh { margin-top: 7px; font-size: 17px; line-height: 1.35; font-weight: 600; color: #eaf6ff; }
+.lx-lab-rank { margin-top: 11px; display: flex; align-items: center; gap: 8px; font: 700 9px/1 var(--display); letter-spacing: .2em; color: var(--dim); }
+.lx-lab-num { color: #cfe6ff; }
+.lx-lab-pct { letter-spacing: .12em; color: rgba(130,150,184,.9); }
+.lx-lab-bar { position: relative; flex: 1; min-width: 40px; height: 4px; background: rgba(130,150,184,.2); overflow: hidden; }
+.lx-lab-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--mint), var(--cyan)); box-shadow: 0 0 10px rgba(109,255,176,.6); }
+.lx-lab-sec { margin-top: 13px; padding-top: 11px; border-top: 1px solid rgba(61,242,255,.12); animation: lx-rise .45s both; }
+.lx-lab-sec:nth-of-type(3) { animation-delay: .06s; }
+.lx-lab-sec:nth-of-type(4) { animation-delay: .12s; }
+.lx-lab-h { display: flex; align-items: center; gap: 6px; font: 700 9px/1 var(--display); letter-spacing: .26em; color: var(--cyan); }
+.lx-lab-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(61,242,255,.35), transparent); }
+.lx-lab-p { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: #c9d8ea; }
+.lx-lab-ex { margin-top: 8px; font: 500 14px/1.5 var(--mono); color: #eaf6ff; }
+.lx-lab-ex mark { background: rgba(109,255,176,.2); color: var(--mint); padding: 0 2px; }
+.lx-lab-exz { margin-top: 5px; font-size: 12.5px; color: #a8bcd4; }
+.lx-lab-chips { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
+.lx-lab-chip { pointer-events: auto; padding: 5px 9px; font: 600 11px/1 var(--display); letter-spacing: .06em; color: #cfe6ff !important; background: rgba(61,242,255,.08) !important; border: 1px solid rgba(61,242,255,.28) !important; }
+.lx-lab-chip b { color: var(--mint); font-weight: 700; margin-right: 4px; }
+.lx-lab-chip:hover { border-color: var(--cyan) !important; color: #fff !important; }
+.lx-lab-chip.say { display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; background: rgba(109,255,176,.1) !important; border-color: rgba(109,255,176,.5) !important; color: var(--mint) !important; }
+.lx-lab-chip.say svg { width: 13px; height: 13px; display: block; }
+.lx-lab-chip.say:hover { background: rgba(109,255,176,.22) !important; box-shadow: 0 0 14px rgba(109,255,176,.45); }
+.lx-lab-spell { margin-top: 12px; padding: 11px 11px 12px; background: rgba(6,14,30,.7); border: 1px solid rgba(109,255,176,.26); }
+.lx-lab-slot { display: flex; flex-wrap: wrap; gap: 5px; min-height: 30px; }
+.lx-lab-slot i { display: grid; place-items: center; min-width: 22px; height: 30px; padding: 0 5px; font: 700 15px/1 var(--mono); font-style: normal; color: #06121c; background: var(--mint); clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); animation: lx-pop .18s both; }
+.lx-lab-slot i.ghost { color: rgba(130,150,184,.5); background: rgba(130,150,184,.12); }
+.lx-lab-bank { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
+.lx-lab-tile { pointer-events: auto; min-width: 30px; height: 34px; padding: 0 8px; display: grid; place-items: center; font: 700 15px/1 var(--mono); color: #eaf6ff !important; background: rgba(16,30,56,.95) !important; border: 1px solid rgba(130,150,184,.4) !important; transition: transform .12s, border-color .12s, opacity .12s; }
+.lx-lab-tile:hover { border-color: var(--mint) !important; transform: translateY(-2px); }
+.lx-lab-tile.used { opacity: .18; pointer-events: none; }
+.lx-lab-tile.bad { animation: lx-shake .3s; border-color: var(--magenta) !important; color: var(--magenta) !important; }
+.lx-lab-tile.good { border-color: var(--mint) !important; box-shadow: 0 0 14px rgba(109,255,176,.5); }
+.lx-lab-foot { margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+.lx-lab-hint { flex: 1; font: 600 10px/1.3 var(--display); letter-spacing: .14em; color: var(--dim); }
+.lx-lab-hint.ok { color: var(--mint); }
+.lx-lab-hint.bad { color: var(--magenta); }
+.lx-lab-btn { pointer-events: auto; padding: 9px 15px; font: 700 11px/1 var(--display) !important; letter-spacing: .18em; color: var(--ink) !important; border: 1px solid rgba(130,150,184,.36) !important; background: rgba(8,16,32,.8) !important; }
+.lx-lab-btn.pri { color: #03121a !important; background: linear-gradient(180deg, #b6ffd6, #6dffb0) !important; border-color: transparent !important; }
+.lx-lab-btn:hover { border-color: var(--mint) !important; color: #fff !important; }
+.lx-lab-done { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(3,8,16,.82); animation: lx-fade .2s both; }
+.lx-lab-done div { text-align: center; animation: lx-pop .3s both; }
+.lx-lab-done b { display: block; font: 700 22px/1 var(--display); letter-spacing: .3em; color: var(--mint); text-shadow: 0 0 22px rgba(109,255,176,.7); }
+.lx-lab-done span { display: block; margin-top: 9px; font-size: 12px; color: #c9d8ea; }
+@container (max-width: 430px) {
+  .lx-lab { padding: 10px 8px; }
+  .lx-lab-card { padding: 13px 12px 12px; }
+  .lx-lab-zh { font-size: 15px; }
+  .lx-lab-ex { font-size: 13px; }
+  .lx-lab-slot i, .lx-lab-tile { min-width: 26px; height: 30px; font-size: 14px; }
+}
+@container (max-width: 356px) { .lx-lab-pct { display: none; } }
+
 @keyframes lx-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lx-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes lx-tick { from { transform: scale(1.14); filter: brightness(1.5); } to { transform: none; filter: none; } }
@@ -178,6 +246,8 @@
 @keyframes lx-panel { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes lx-rank { from { opacity: 0; transform: scale(2.2) rotate(-8deg); } to { opacity: 1; transform: none; } }
 @keyframes lx-spin { to { transform: rotate(360deg); } }
+@keyframes lx-pop { 0% { opacity: 0; transform: scale(.4) translateY(6px); } 60% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
+@keyframes lx-lab-in { from { opacity: 0; transform: translateY(18px) scale(.94); filter: brightness(1.6); } to { opacity: 1; transform: none; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .lx-root *, .lx-root *::before, .lx-root *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } }
 `;
 
@@ -190,6 +260,7 @@
       check: 'M3 8.6l3.2 3.2L13 5',
       freeze: 'M8 1.5v13M2.4 4.8l11.2 6.4M13.6 4.8L2.4 11.2',
       scan: 'M8 2.8a5.2 5.2 0 100 10.4 5.2 5.2 0 000-10.4zM8 6.4a1.6 1.6 0 100 3.2 1.6 1.6 0 000-3.2zM8 .8v2M8 13.2v2M.8 8h2M13.2 8h2',
+      spark: 'M8 1.6l1.6 4.4 4.4 1.6-4.4 1.6L8 13.6 6.4 9.2 2 7.6l4.4-1.6z',
     };
     function Icon({ d, fill }) {
       return h('svg', { viewBox: '0 0 16 16', fill: fill ? 'currentColor' : 'none', stroke: fill ? 'none' : 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, h('path', { d }));
@@ -214,7 +285,9 @@
             h('span', { className: 'lx-deck-t' }, t), h('span', { className: 'lx-deck-s' }, s)))),
         h('div', { className: 'lx-types' }, types.map(([id, t]) =>
           h('button', { key: id, className: 'lx-chip' + (snap.types[id] ? ' on' : ''), onClick: () => act.toggleType(id), 'aria-pressed': !!snap.types[id] },
-            snap.types[id] ? h(Icon, { d: ICON.check }) : null, t))),
+            snap.types[id] ? h(Icon, { d: ICON.check }) : null, t)),
+          h('button', { key: 'basic', className: 'lx-chip opt' + (snap.basic ? ' on' : ''), onClick: () => act.toggle('basic'), 'aria-pressed': !!snap.basic, title: tr('basicHint') },
+            snap.basic ? h(Icon, { d: ICON.check }) : null, tr('basic'))),
         h('button', { className: 'lx-start', onClick: () => act.start(false) }, tr('start'), h('small', null, tr('startSub'))),
         h('div', { className: 'lx-meta' },
           h('div', { className: 'lx-stat' }, h('b', null, fmt(snap.best)), h('span', null, tr('best'))),
@@ -236,19 +309,21 @@
         h('span', { className: 'lx-ring' }, h(Icon, { d: ICON[kind] })),
         h('span', { className: 'lx-pw-t' }, h('span', { className: 'lx-pw-n' }, tr(kind)), h('span', { className: 'lx-pw-row' }, K(kind === 'freeze' ? '1' : '2'), ready ? h('span', { className: 'lx-pw-ready' }, tr('ready')) : null)));
     }
-    function Toast({ t }) {
+    function Toast({ t, snap, act }) {
       if (t.kind === 'info') {
         return h('div', { className: 'lx-toast info', key: t.seq },
           h('span', { className: 'lx-toast-ic' }, h(Icon, { d: t.en === tr('frozen') ? ICON.freeze : ICON.scan })),
           h('div', { className: 'lx-toast-en' }, t.en));
       }
       const tag = t.kind === 'wrong' ? tr('wrong') : t.kind === 'breach' ? tr('breach') : tr('answer');
-      return h('div', { className: 'lx-toast ' + t.kind + (t.en.length > 24 ? ' long' : ''), key: t.seq },
+      const canLab = (t.kind === 'wrong' || t.kind === 'breach') && snap && snap.failId;
+      return h('div', { className: 'lx-toast ' + t.kind + (t.en.length > 24 ? ' long' : '') + (canLab ? ' labbable' : ''), key: t.seq },
         h('span', { className: 'lx-toast-tag' }, tag),
         h('div', { className: 'lx-toast-en' }, t.en),
         t.zh ? h('div', { className: 'lx-toast-zh' }, t.zh) : null,
         t.sub ? h('div', { className: 'lx-toast-sub' }, t.sub) : null,
-        t.right ? h('div', { className: 'lx-toast-right' }, tr('answer') + '  ' + t.right) : null);
+        t.right ? h('div', { className: 'lx-toast-right' }, tr('answer') + '  ' + t.right) : null,
+        canLab ? h('div', null, h('button', { className: 'lx-toast-lab', onClick: () => act.openLab(snap.failId) }, h(Icon, { d: ICON.spark }), tr('labOpen'))) : null);
     }
     function Hud({ snap, act, hudRef }) {
       const p = snap.prompt;
@@ -275,11 +350,11 @@
           p ? h('div', { className: 'lx-prompt', key: p.seq, style: { '--pc': TYPE_COLOR[p.type] } },
             h('div', { className: 'lx-tags' },
               h('span', { className: 'lx-tag' }, tr(typeKey)),
-              h('span', { className: 'lx-tag q' }, p.deck === 'ielts' ? 'IELTS' : 'TOEIC'),
+              (p.decks && p.decks.length ? p.decks : ['exam']).map((d) => h('span', { className: 'lx-tag q', key: d }, d === 'ielts' ? 'IELTS' : d === 'toeic' ? 'TOEIC' : tr('deckExam'))),
               snap.drill ? h('span', { className: 'lx-tag drill' }, tr('drillTag')) : null,
               h('span', { className: 'lx-target-k ' + lk.state }, lockText, lk.state === 'typing' && lk.typed ? h('span', { className: 'lx-typed' }, '  ' + lk.typed) : null)),
             h('div', { className: 'lx-zh' }, p.zh),
-            p.ipa ? h('div', { className: 'lx-sub' }, p.pos + '  ' + p.ipa) : null,
+            p.ipa ? h('div', { className: 'lx-sub' }, [p.pos, p.ipa].filter(Boolean).join('  ')) : (p.pos ? h('div', { className: 'lx-sub' }, p.pos) : null),
             h('div', { className: 'lx-lock ' + lk.state }, h('svg', { viewBox: '0 0 38 38', fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, 'aria-hidden': true },
               h('circle', { cx: 19, cy: 19, r: 12 }),
               h('circle', { cx: 19, cy: 19, r: 3.2 }),
@@ -287,9 +362,100 @@
               h('path', { d: 'M19 9.5l2.2 3.8h-4.4z', fill: 'currentColor', stroke: 'none' })))) : null,
           snap.coach && lk.state === 'idle' ? h('div', { className: 'lx-hint', key: 'coach' }, tr('coach')) : null),
         h('div', { className: 'lx-powers' }, h(Power, { kind: 'freeze', snap, act }), h(Power, { kind: 'scan', snap, act })),
-        snap.toast ? h(Toast, { t: snap.toast }) : null,
+        snap.toast ? h(Toast, { t: snap.toast, snap, act }) : null,
         snap.banner ? h('div', { className: 'lx-banner', key: 'b' + snap.banner.seq }, h('span', null, tr('waveBanner', { n: String(snap.banner.n).padStart(2, '0') }))) : null,
       );
+    }
+    const LAB_LABEL = { 3: '三单', p: '过去式', d: '过去分词', i: '现在分词', s: '复数', r: '比较级', t: '最高级' };
+    const POS_TIP = { n: 'tipN', vt: 'tipV', vi: 'tipV', v: 'tipV', a: 'tipA', adj: 'tipA', adv: 'tipAdv', prep: 'tipPrep', conj: 'tipConj', pron: 'tipPron', num: 'tipNum', pl: 'tipPart', pref: 'tipPart', aux: 'tipPart' };
+    const posTip = (pos) => tr(POS_TIP[String(pos || '').toLowerCase().split('.')[0].trim()] || 'tipPart');
+    function Lab({ snap, act }) {
+      const lab = snap.lab;
+      const [idx, setIdx] = useState(0);
+      const [wrong, setWrong] = useState(-1);
+      const [used, setUsed] = useState({});
+      const [done, setDone] = useState(false);
+      const [tiles] = useState(() => {
+        const letters = (lab && lab.letters) || [];
+        const arr = letters.map((ch, i) => ({ ch, k: i + ':' + ch + ':' + Math.random() }));
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        }
+        return arr;
+      });
+      if (!lab) return null;
+      const forms = (lab.forms || '').split(' ').filter(Boolean).map((pair) => {
+        const i = pair.indexOf(':');
+        return { k: pair.slice(0, i), v: pair.slice(i + 1) };
+      });
+      const rankPct = lab.rank && lab.total ? clamp(Math.round(100 - (lab.rank / lab.total) * 100), 3, 100) : (lab.rank ? 100 : 0);
+      const rankTop = lab.rank && lab.total ? (lab.rank / lab.total) * 100 : 0;
+      const topTxt = rankTop < 1 ? rankTop.toFixed(1) : String(Math.round(rankTop));
+      const tap = (tile, i) => {
+        if (used[i] || done) return;
+        if (lab.letters[idx] === tile.ch) {
+          const next = idx + 1;
+          const u = Object.assign({}, used, { [i]: true });
+          setUsed(u);
+          setIdx(next);
+          setWrong(-1);
+          act.speak(lab.en);
+          if (next >= lab.letters.length) {
+            setDone(true);
+            act.labPass(lab.id, true);
+            setTimeout(() => act.closeLab(), 1300);
+          }
+        } else {
+          setWrong(i);
+          act.labPass(lab.id, false);
+          setTimeout(() => setWrong(-1), 340);
+        }
+      };
+      const exParts = lab.ex ? lab.ex.split(new RegExp('(' + lab.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i')) : [];
+      return h('div', { className: 'lx-lab' },
+        h('div', { className: 'lx-lab-card' },
+          h('div', { className: 'lx-lab-orbit' }),
+          h('div', { className: 'lx-lab-k' }, h('i'), tr('labKicker')),
+          h('div', { className: 'lx-lab-word' },
+            h('b', null, lab.en),
+            lab.ipa ? h('em', null, [lab.pos, '/' + lab.ipa + '/'].filter(Boolean).join(' ')) : (lab.pos ? h('em', null, lab.pos) : null),
+            h('button', { className: 'lx-lab-chip say', onClick: () => act.speak(lab.en), title: tr('labSpeak'), 'aria-label': tr('labSpeak') }, h(Icon, { d: ICON.voice }))),
+          h('div', { className: 'lx-lab-zh' }, lab.zh),
+          lab.rank ? h('div', { className: 'lx-lab-rank' },
+            h('span', null, tr('labRank')),
+            h('span', { className: 'lx-lab-bar', title: '#' + lab.rank + (lab.total ? ' / ' + lab.total : '') }, h('i', { style: { width: rankPct + '%' } })),
+            h('span', { className: 'lx-lab-num' }, '#' + lab.rank),
+            lab.total ? h('span', { className: 'lx-lab-pct' }, tr('labPct', { n: topTxt })) : null) : null,
+          h('div', { className: 'lx-lab-sec' },
+            h('div', { className: 'lx-lab-h' }, tr('labMeaning')),
+            h('div', { className: 'lx-lab-p' }, lab.def || posTip(lab.pos)),
+            h('div', { className: 'lx-lab-chips' }, (lab.decks || []).map((d) => h('span', { className: 'lx-lab-chip', key: d }, d === 'ielts' ? 'IELTS' : d === 'toeic' ? 'TOEIC' : tr('deckExam'))))),
+          (forms.length || (lab.kin && lab.kin.length)) ? h('div', { className: 'lx-lab-sec' },
+            h('div', { className: 'lx-lab-h' }, tr('labUsage')),
+            forms.length ? h('div', { className: 'lx-lab-chips' }, forms.map((f) => h('button', { className: 'lx-lab-chip', key: f.k + f.v, onClick: () => act.speak(f.v) }, h('b', null, LAB_LABEL[f.k] || f.k), f.v))) : null,
+            lab.kin && lab.kin.length ? h('div', { className: 'lx-lab-p' }, tr('labKin') + ' ' + lab.kin.join(' · ')) : null) : null,
+          h('div', { className: 'lx-lab-sec' },
+            h('div', { className: 'lx-lab-h' }, tr('labExample')),
+            lab.ex
+              ? h('div', null,
+                h('div', { className: 'lx-lab-ex' }, exParts.map((part, i) => (part.toLowerCase() === lab.en.toLowerCase() ? h('mark', { key: i }, part) : part))),
+                h('div', { className: 'lx-lab-exz' }, lab.exzh))
+              : h('div', { className: 'lx-lab-p' }, tr('labNoExample'))),
+          h('div', { className: 'lx-lab-spell' },
+            h('div', { className: 'lx-lab-h' }, tr('labSpell')),
+            h('div', { className: 'lx-lab-slot' }, lab.letters.map((ch, i) => (i < idx
+              ? h('i', { key: i }, ch)
+              : h('i', { key: i, className: 'ghost' }, '·')))),
+            h('div', { className: 'lx-lab-bank' }, tiles.map((tile, i) => h('button', {
+              key: tile.k,
+              className: 'lx-lab-tile' + (used[i] ? ' used' : '') + (wrong === i ? ' bad' : ''),
+              onClick: () => tap(tile, i), 'aria-label': tile.ch,
+            }, tile.ch)))),
+          h('div', { className: 'lx-lab-foot' },
+            h('div', { className: 'lx-lab-hint' + (done ? ' ok' : '') }, done ? tr('labPass') : tr('labSpellHint')),
+            h('button', { className: 'lx-lab-btn', onClick: () => act.closeLab() }, tr('labSkip'))),
+          done ? h('div', { className: 'lx-lab-done' }, h('div', null, h('b', null, tr('labDone')), h('span', null, lab.zh))) : null));
     }
     function Pause({ snap, act }) {
       return h('div', { className: 'lx-overlay dim' },
@@ -387,7 +553,7 @@
         const flush = () => { if (saveTimer) persist(); };
         window.addEventListener('pagehide', flush);
         document.addEventListener('visibilitychange', flush);
-        if (DEBUG) window.__lexi = { G, SAVE, UI, ITEMS, start: startRun, hitEnemy, killEnemy, explode, breach, gameOver, useFreeze, useScan, ask, typeKey, unlock, update, render, toast, banner, uiSet, togglePause, quit };
+        if (DEBUG) window.__lexi = { G, SAVE, UI, ITEMS, start: startRun, hitEnemy, killEnemy, explode, breach, gameOver, useFreeze, useScan, ask, typeKey, unlock, update, render, toast, banner, uiSet, togglePause, quit, openLab, closeLab, labResult };
         return () => {
           cancelAnimationFrame(raf);
           ro.disconnect();
@@ -431,6 +597,10 @@
         clearMistakes() { SAVE.mistakes = {}; persist(); sfx.click(); uiSet(uiStats()); },
         freeze() { useFreeze(); requestAnimationFrame(focusRoot); },
         scan() { useScan(); requestAnimationFrame(focusRoot); },
+        openLab(id) { openLab(ITEMS_BY_ID[id] || (G.q && G.q.target)); },
+        closeLab() { closeLab(); requestAnimationFrame(focusRoot); },
+        labPass(id, ok) { labResult(id, ok); },
+        speak(text) { auResume(); speak(text); },
       }), []);
       const onKey = (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229) return;
@@ -438,6 +608,7 @@
         const onRoot = e.target === rootRef.current;
         if (snap.mode === 'title') { if (k === 'Enter' && onRoot) { e.preventDefault(); act.start(false); } return; }
         if (snap.mode === 'notebook') { if (k === 'Escape') { e.preventDefault(); act.closeNotebook(); } return; }
+        if (snap.mode === 'lab') { if (k === 'Escape') { e.preventDefault(); act.closeLab(); } return; }
         if (snap.mode === 'over') { if (k === 'Enter' && onRoot) { e.preventDefault(); act.start(snap.drill); } return; }
         if (snap.mode === 'paused') {
           if (k === 'Escape' || k === 'Enter' || k === 'p' || k === 'P') { e.preventDefault(); act.resume(); }
@@ -477,10 +648,11 @@
           onPointerLeave: () => { G.ptr.inside = false; G.ptr.down = false; },
           onContextMenu: (e) => e.preventDefault(),
         }),
-        snap.mode === 'playing' || snap.mode === 'paused' || snap.mode === 'over' ? h(Hud, { snap, act, hudRef }) : null,
+        snap.mode === 'playing' || snap.mode === 'paused' || snap.mode === 'over' || snap.mode === 'lab' ? h(Hud, { snap, act, hudRef }) : null,
         snap.mode === 'title' ? h(Title, { snap, act }) : null,
         snap.mode === 'notebook' ? h(Notebook, { snap, act }) : null,
         snap.mode === 'paused' ? h(Pause, { snap, act }) : null,
         snap.mode === 'over' ? h(Results, { snap, act }) : null,
+        snap.mode === 'lab' ? h(Lab, { snap, act }) : null,
       );
     }

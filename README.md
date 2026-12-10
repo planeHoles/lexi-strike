@@ -54,13 +54,28 @@ dsh plugin --profile web add github:planeHoles/lexi-strike
 
 打错会让护盾 −1，护盾归零本局结束。连续命中累加连击倍率，快速命中还有「完美」加分。
 
+## 答错会触发「词卡强化」
+
+误击或漏网之后，提示卡上会出现 **拆解这个词**：点开是一张 Word Lab 强化卡，战场同时冻结。
+
+- **示意说明**：中文义项 + 英文释义 + 考试归属（IELTS / TOEIC）
+- **词形与用法**：过去式、过去分词、现在分词、复数、比较级等，点一下朗读；还有同根词
+- **经典例句**：Tatoeba 英中对照例句，命中词高亮，可朗读
+- **拼写重拼**：把打散的字母按顺序点回来——点对推进、点错抖动提示；拼完整张卡会闪出「强化完成」，并给该词 **掌握度 +1**（计入间隔复习，也是错题本里 `1/2` 的那一步）
+- 词频条：显示该词在 COCA 语料里的排名，越靠右越高频
+
+进度、掌握度、错题本都会随即更新；`Esc` 或 **回到战场** 随时关闭，继续打。
+
 ## 题库与进度
 
-- 212 条自制词条：雅思 119（87 词 / 22 短语 / 10 句）、托业 93（58 词 / 23 短语 / 12 句）。
+- **10,035 个真实考试词条**，按 COCA 词频从高到低排序：雅思词表 4,010 个、托业词表（TSL）1,229 个，两者交集 577 个；另有 67 条手工整理的短语与句子。
+- 默认跳过最高频的 1,000 个基础词（`can`/`want`/`way` 这类考试不考的），标题页的 **基础词** 开关可以放回来。
+- 每个词带音标、词性、中文释义、词频、词形变化；3,579 个词附 Tatoeba 例句，其余用英文释义兜底。
+- 数据来源与许可见 **[DATA-LICENSE.md](DATA-LICENSE.md)**（ECDICT MIT、TSL CC BY-SA 4.0、Tatoeba CC BY 2.0）。
 - 标题页可选 IELTS / TOEIC / 混合，可单独开关单词、短语、句子。
 - 掌握度按词条累计 0–3 级；「已掌握」统计达到 3 级的词条数。
 - 打错的词条进错题本，之后间隔重排再考；答对两次自动移出。错题本支持「专练错词」。
-- 进度存在浏览器 localStorage（键 `lexi-strike/v1`），刷新、关掉侧栏都不会丢。
+- 进度存在浏览器 localStorage（键 `lexi-strike/v2`），刷新、关掉侧栏都不会丢。
 
 ## 声音
 
@@ -71,17 +86,23 @@ dsh plugin --profile web add github:planeHoles/lexi-strike
 ```
 index.js            host 空壳（bundle 需要一个 host 入口）
 cordis.patch.yml    把 lexi-strike 条目插进 profile 的插件树
-client.js           构建产物：侧边栏标签页 + Canvas 游戏
+client.js           构建产物：侧边栏标签页 + Canvas 游戏（含打包的词库数据）
 src/                源码，按文件名顺序拼接成 client.js
   10-i18n.js        中英文案
-  20-data.js        212 条词库
+  19-words.js       生成：10,035 条词库（词频排序）
+  19b-examples.js   生成：Tatoeba 例句
+  19c-forms.js      生成：词形变化
+  19d-defs.js       生成：无例句时的英文释义
+  20-data.js        词库装配 + 手工短语/句子
   30-audio.js       Web Audio 合成音效 / 朗读 / 音乐
-  40-engine.js      战斗逻辑、布局、出题、计分
+  40-engine.js      战斗逻辑、布局、出题、计分、Word Lab
   50-render.js      Canvas 渲染：星空、行星、战机、目标、特效
-  60-ui.js          DOM 界面：HUD、标题页、结算、暂停、错题本
+  60-ui.js          DOM 界面：HUD、标题页、结算、暂停、错题本、Word Lab
 build.mjs           拼接构建
 ```
 
+生成脚本放在仓库外的 `.data/`（`build-corpus.mjs`、`build-examples.mjs`、`build-extra.mjs`），需要 ECDICT 的 `ecdict.csv`、TSL 的 `tsl.csv` 和 Tatoeba 的 `cmn.txt`。已生成的产物已提交，普通安装不需要重跑。
+
 ## 许可
 
-[MIT](LICENSE) © 2026 planeHoles。题库为本项目手工整理，同样以 MIT 授权。
+代码 [MIT](LICENSE) © 2026 planeHoles。**题库与例句数据另有来源与许可**，见 [DATA-LICENSE.md](DATA-LICENSE.md)。

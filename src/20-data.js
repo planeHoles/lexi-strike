@@ -1,94 +1,67 @@
-    // ───── Content: a hand-curated IELTS / TOEIC corpus (original glosses, British IPA) ─────
-    // Words: [english, ipa, part of speech, Chinese gloss]
-    const IELTS_WORDS = [
-      ['abundant', 'əˈbʌndənt', 'adj.', '丰富的，充裕的'],
-      ['accelerate', 'əkˈseləreɪt', 'v.', '加速，促进'],
-      ['accommodate', 'əˈkɒmədeɪt', 'v.', '容纳；提供住宿'],
-      ['accumulate', 'əˈkjuːmjəleɪt', 'v.', '积累，积聚'],
-      ['adequate', 'ˈædɪkwət', 'adj.', '充足的，适当的'],
-      ['adjacent', 'əˈdʒeɪsnt', 'adj.', '邻近的，毗连的'],
-      ['advocate', 'ˈædvəkeɪt', 'v.', '提倡，主张'],
-      ['allocate', 'ˈæləkeɪt', 'v.', '分配，拨出'],
-      ['alternative', 'ɔːlˈtɜːnətɪv', 'n.', '替代方案'],
-      ['ambiguous', 'æmˈbɪɡjuəs', 'adj.', '模棱两可的'],
-      ['amplify', 'ˈæmplɪfaɪ', 'v.', '放大，增强'],
-      ['anticipate', 'ænˈtɪsɪpeɪt', 'v.', '预期，预料'],
-      ['arbitrary', 'ˈɑːbɪtrəri', 'adj.', '任意的，武断的'],
-      ['attribute', 'əˈtrɪbjuːt', 'v.', '把…归因于'],
-      ['augment', 'ɔːɡˈment', 'v.', '增加，扩大'],
-      ['coherent', 'kəʊˈhɪərənt', 'adj.', '连贯的，条理清楚的'],
-      ['coincide', 'ˌkəʊɪnˈsaɪd', 'v.', '同时发生；相符'],
-      ['compelling', 'kəmˈpelɪŋ', 'adj.', '令人信服的'],
-      ['compensate', 'ˈkɒmpenseɪt', 'v.', '补偿，弥补'],
-      ['comprehensive', 'ˌkɒmprɪˈhensɪv', 'adj.', '全面的，综合的'],
-      ['concede', 'kənˈsiːd', 'v.', '承认；让步'],
-      ['consensus', 'kənˈsensəs', 'n.', '共识，一致意见'],
-      ['constrain', 'kənˈstreɪn', 'v.', '限制，约束'],
-      ['contaminate', 'kənˈtæmɪneɪt', 'v.', '污染，弄脏'],
-      ['contemporary', 'kənˈtempərəri', 'adj.', '当代的'],
-      ['contradict', 'ˌkɒntrəˈdɪkt', 'v.', '反驳；与…矛盾'],
-      ['controversial', 'ˌkɒntrəˈvɜːʃl', 'adj.', '有争议的'],
-      ['crucial', 'ˈkruːʃl', 'adj.', '至关重要的'],
-      ['cultivate', 'ˈkʌltɪveɪt', 'v.', '培养；耕作'],
-      ['decline', 'dɪˈklaɪn', 'v.', '下降；婉拒'],
-      ['deteriorate', 'dɪˈtɪəriəreɪt', 'v.', '恶化，变坏'],
-      ['diminish', 'dɪˈmɪnɪʃ', 'v.', '减少，削弱'],
-      ['discrepancy', 'dɪˈskrepənsi', 'n.', '差异，不一致'],
-      ['disperse', 'dɪˈspɜːs', 'v.', '分散，驱散'],
-      ['diverse', 'daɪˈvɜːs', 'adj.', '多样的，不同的'],
-      ['dominate', 'ˈdɒmɪneɪt', 'v.', '支配，占主导'],
-      ['drastic', 'ˈdræstɪk', 'adj.', '剧烈的，激进的'],
-      ['elaborate', 'ɪˈlæbərət', 'adj.', '详尽的，精心的'],
-      ['eliminate', 'ɪˈlɪmɪneɪt', 'v.', '消除，淘汰'],
-      ['emerge', 'ɪˈmɜːdʒ', 'v.', '出现，浮现'],
-      ['empirical', 'ɪmˈpɪrɪkl', 'adj.', '实证的，经验主义的'],
-      ['exacerbate', 'ɪɡˈzæsəbeɪt', 'v.', '加剧，使恶化'],
-      ['exceed', 'ɪkˈsiːd', 'v.', '超过，超越'],
-      ['exclusive', 'ɪkˈskluːsɪv', 'adj.', '独有的，排他的'],
-      ['expedite', 'ˈekspədaɪt', 'v.', '加快，促进'],
-      ['explicit', 'ɪkˈsplɪsɪt', 'adj.', '明确的，直率的'],
-      ['exploit', 'ɪkˈsplɔɪt', 'v.', '利用；开发'],
-      ['fluctuate', 'ˈflʌktʃueɪt', 'v.', '波动，起伏'],
-      ['formidable', 'ˈfɔːmɪdəbl', 'adj.', '强大的；令人生畏的'],
-      ['fragile', 'ˈfrædʒaɪl', 'adj.', '脆弱的，易碎的'],
-      ['hypothesis', 'haɪˈpɒθəsɪs', 'n.', '假说，假设'],
-      ['imperative', 'ɪmˈperətɪv', 'adj.', '必要的，势在必行的'],
-      ['implement', 'ˈɪmplɪment', 'v.', '实施，执行'],
-      ['implication', 'ˌɪmplɪˈkeɪʃn', 'n.', '影响；言外之意'],
-      ['incentive', 'ɪnˈsentɪv', 'n.', '激励，刺激因素'],
-      ['indispensable', 'ˌɪndɪˈspensəbl', 'adj.', '不可或缺的'],
-      ['inevitable', 'ɪnˈevɪtəbl', 'adj.', '不可避免的'],
-      ['inherent', 'ɪnˈhɪərənt', 'adj.', '固有的，内在的'],
-      ['inhibit', 'ɪnˈhɪbɪt', 'v.', '抑制，阻止'],
-      ['innovative', 'ˈɪnəveɪtɪv', 'adj.', '创新的'],
-      ['intricate', 'ˈɪntrɪkət', 'adj.', '错综复杂的'],
-      ['lucrative', 'ˈluːkrətɪv', 'adj.', '有利可图的'],
-      ['mandatory', 'ˈmændətəri', 'adj.', '强制的，义务的'],
-      ['negligible', 'ˈneɡlɪdʒəbl', 'adj.', '微不足道的'],
-      ['obsolete', 'ˈɒbsəliːt', 'adj.', '过时的，淘汰的'],
-      ['perpetuate', 'pəˈpetʃueɪt', 'v.', '使持续，使永久'],
-      ['plausible', 'ˈplɔːzəbl', 'adj.', '貌似合理的'],
-      ['predominant', 'prɪˈdɒmɪnənt', 'adj.', '主要的，占主导的'],
-      ['preliminary', 'prɪˈlɪmɪnəri', 'adj.', '初步的'],
-      ['prevail', 'prɪˈveɪl', 'v.', '盛行；获胜'],
-      ['profound', 'prəˈfaʊnd', 'adj.', '深远的，深刻的'],
-      ['prohibit', 'prəˈhɪbɪt', 'v.', '禁止，阻止'],
-      ['prominent', 'ˈprɒmɪnənt', 'adj.', '显著的，杰出的'],
-      ['reluctant', 'rɪˈlʌktənt', 'adj.', '不情愿的'],
-      ['resilient', 'rɪˈzɪliənt', 'adj.', '有韧性的，能恢复的'],
-      ['scarce', 'skeəs', 'adj.', '稀缺的，不足的'],
-      ['scrutinize', 'ˈskruːtənaɪz', 'v.', '仔细审查'],
-      ['simultaneous', 'ˌsɪmlˈteɪniəs', 'adj.', '同时发生的'],
-      ['subsequent', 'ˈsʌbsɪkwənt', 'adj.', '随后的，后来的'],
-      ['substantial', 'səbˈstænʃl', 'adj.', '大量的，实质性的'],
-      ['sustainable', 'səˈsteɪnəbl', 'adj.', '可持续的'],
-      ['threshold', 'ˈθreʃhəʊld', 'n.', '门槛；临界点'],
-      ['transition', 'trænˈzɪʃn', 'n.', '过渡，转变'],
-      ['unprecedented', 'ʌnˈpresɪdentɪd', 'adj.', '史无前例的'],
-      ['viable', 'ˈvaɪəbl', 'adj.', '可行的'],
-      ['vulnerable', 'ˈvʌlnərəbl', 'adj.', '脆弱的，易受伤害的'],
-      ['widespread', 'ˈwaɪdspred', 'adj.', '广泛的，普遍的'],
-    ];
+    // ───── Content ─────
+    // Words come from a generated corpus (src/19-words.js): real exam lists joined with ECDICT
+    // glosses, IPA and COCA frequency. Phrases and sentences below are hand-curated.
+    const ITEMS = [];
+    const ITEMS_BY_ID = {};
+
+    // Line format: word \t ipa \t pos \t zh \t rank \t tagbits (1 ielts, 2 toeic, ...).
+    const WORDS = [];
+    for (const line of RAW_WORDS.split('\n')) {
+      if (!line) continue;
+      const f = line.split('\t');
+      if (f.length < 6) continue;
+      const bits = Number(f[5]) || 0;
+      const decks = [];
+      if (bits & 1) decks.push('ielts');
+      if (bits & 2) decks.push('toeic');
+      WORDS.push({
+        en: f[0], ipa: f[1], pos: f[2], zh: f[3], rank: Number(f[4]) || 99999,
+        decks, basic: (Number(f[4]) || 99999) < 1000,
+      });
+    }
+
+    // Extra study material, keyed by headword: example sentence, word forms, short definition.
+    function indexLines(raw, fields) {
+      const map = new Map()
+      if (typeof raw !== 'string') return map
+      for (const line of raw.split('\n')) {
+        if (!line) continue
+        const f = line.split('\t')
+        if (f.length < fields) continue
+        map.set(f[0], f.length >= 3 ? [f[1], f[2]] : [f[1]])
+      }
+      return map
+    }
+    const EX = indexLines(typeof RAW_EX === 'string' ? RAW_EX : '', 3);
+    const FORMS = indexLines(typeof RAW_FORMS === 'string' ? RAW_FORMS : '', 2);
+    const DEFS = indexLines(typeof RAW_DEFS === 'string' ? RAW_DEFS : '', 2);
+
+    function register(it) {
+      ITEMS.push(it);
+      ITEMS_BY_ID[it.id] = it;
+    }
+    function addItems(deck, type, rows) {
+      for (const r of rows) {
+        const it = type === 'word'
+          ? { en: r[0], ipa: r[1], pos: r[2], zh: r[3], decks: [deck] }
+          : { en: r[0], zh: r[1], decks: [deck] };
+        it.id = deck + ':' + type + ':' + it.en;
+        it.deck = deck;
+        it.type = type;
+        register(it);
+      }
+    }
+    // A word is one item even when both exam lists use it, so mastery follows the word, not the deck.
+    for (const w of WORDS) {
+      const ex = EX.get(w.en);
+      const forms = FORMS.get(w.en);
+      const def = DEFS.get(w.en);
+      register({
+        id: 'word:' + w.en, en: w.en, ipa: w.ipa, pos: w.pos, zh: w.zh,
+        rank: w.rank, basic: w.basic, decks: w.decks, deck: w.decks[0], type: 'word',
+        ex: ex ? ex[0] : '', exzh: ex ? ex[1] : '', forms: forms ? forms[0] : '', def: def ? def[0] : '',
+      });
+    }
     const IELTS_PHRASES = [
       ['in terms of', '就…而言'],
       ['as a result of', '由于，作为…的结果'],
@@ -124,66 +97,6 @@
       ['Technology has changed the way we communicate.', '科技改变了我们的沟通方式。'],
       ['The results support the original hypothesis.', '结果支持最初的假设。'],
       ['Many people choose to live in big cities.', '许多人选择住在大城市。'],
-    ];
-    const TOEIC_WORDS = [
-      ['agenda', 'əˈdʒendə', 'n.', '议程'],
-      ['appointment', 'əˈpɔɪntmənt', 'n.', '预约，约会'],
-      ['approval', 'əˈpruːvl', 'n.', '批准，认可'],
-      ['attendee', 'ˌætenˈdiː', 'n.', '出席者'],
-      ['budget', 'ˈbʌdʒɪt', 'n.', '预算'],
-      ['candidate', 'ˈkændɪdət', 'n.', '候选人，应聘者'],
-      ['colleague', 'ˈkɒliːɡ', 'n.', '同事'],
-      ['committee', 'kəˈmɪti', 'n.', '委员会'],
-      ['compensation', 'ˌkɒmpenˈseɪʃn', 'n.', '薪酬；赔偿'],
-      ['competitor', 'kəmˈpetɪtə', 'n.', '竞争对手'],
-      ['contract', 'ˈkɒntrækt', 'n.', '合同'],
-      ['deadline', 'ˈdedlaɪn', 'n.', '截止日期'],
-      ['delegate', 'ˈdelɪɡət', 'n.', '代表'],
-      ['delivery', 'dɪˈlɪvəri', 'n.', '交付，送货'],
-      ['department', 'dɪˈpɑːtmənt', 'n.', '部门'],
-      ['discount', 'ˈdɪskaʊnt', 'n.', '折扣'],
-      ['distribution', 'ˌdɪstrɪˈbjuːʃn', 'n.', '分销，分配'],
-      ['employee', 'ɪmˈplɔɪiː', 'n.', '雇员'],
-      ['employer', 'ɪmˈplɔɪə', 'n.', '雇主'],
-      ['expense', 'ɪkˈspens', 'n.', '费用，开支'],
-      ['extension', 'ɪkˈstenʃn', 'n.', '延期；分机'],
-      ['facility', 'fəˈsɪləti', 'n.', '设施'],
-      ['feedback', 'ˈfiːdbæk', 'n.', '反馈'],
-      ['forecast', 'ˈfɔːkɑːst', 'n.', '预测，预报'],
-      ['headquarters', 'ˌhedˈkwɔːtəz', 'n.', '总部'],
-      ['inventory', 'ˈɪnvəntri', 'n.', '库存'],
-      ['invoice', 'ˈɪnvɔɪs', 'n.', '发票'],
-      ['itinerary', 'aɪˈtɪnərəri', 'n.', '行程表'],
-      ['lease', 'liːs', 'n.', '租约'],
-      ['maintenance', 'ˈmeɪntənəns', 'n.', '维护，保养'],
-      ['manufacturer', 'ˌmænjuˈfæktʃərə', 'n.', '制造商'],
-      ['merger', 'ˈmɜːdʒə', 'n.', '合并'],
-      ['negotiation', 'nɪˌɡəʊʃiˈeɪʃn', 'n.', '谈判'],
-      ['obligation', 'ˌɒblɪˈɡeɪʃn', 'n.', '义务，职责'],
-      ['overtime', 'ˈəʊvətaɪm', 'n.', '加班'],
-      ['payment', 'ˈpeɪmənt', 'n.', '付款'],
-      ['penalty', 'ˈpenəlti', 'n.', '罚款，处罚'],
-      ['personnel', 'ˌpɜːsəˈnel', 'n.', '人员；人事部'],
-      ['priority', 'praɪˈɒrəti', 'n.', '优先事项'],
-      ['procedure', 'prəˈsiːdʒə', 'n.', '程序，手续'],
-      ['productivity', 'ˌprɒdʌkˈtɪvəti', 'n.', '生产率'],
-      ['promotion', 'prəˈməʊʃn', 'n.', '晋升；促销'],
-      ['purchase', 'ˈpɜːtʃəs', 'v.', '购买'],
-      ['qualification', 'ˌkwɒlɪfɪˈkeɪʃn', 'n.', '资格，资历'],
-      ['quotation', 'kwəʊˈteɪʃn', 'n.', '报价；引用'],
-      ['recruit', 'rɪˈkruːt', 'v.', '招聘'],
-      ['reimbursement', 'ˌriːɪmˈbɜːsmənt', 'n.', '报销，偿还'],
-      ['renewal', 'rɪˈnjuːəl', 'n.', '续签，更新'],
-      ['reservation', 'ˌrezəˈveɪʃn', 'n.', '预订'],
-      ['revenue', 'ˈrevənjuː', 'n.', '收入，营收'],
-      ['schedule', 'ˈʃedjuːl', 'n.', '日程表'],
-      ['shipment', 'ˈʃɪpmənt', 'n.', '装运，货物'],
-      ['subscription', 'səbˈskrɪpʃn', 'n.', '订阅'],
-      ['supplier', 'səˈplaɪə', 'n.', '供应商'],
-      ['vacancy', 'ˈveɪkənsi', 'n.', '空缺职位'],
-      ['warehouse', 'ˈweəhaʊs', 'n.', '仓库'],
-      ['warranty', 'ˈwɒrənti', 'n.', '保修，保证'],
-      ['workforce', 'ˈwɜːkfɔːs', 'n.', '劳动力'],
     ];
     const TOEIC_PHRASES = [
       ['in accordance with', '依照，根据'],
@@ -224,26 +137,12 @@
       ['Could you send me the latest price list?', '您能把最新的价目表发给我吗？'],
       ['The store is open from nine to six.', '商店营业时间为九点到六点。'],
     ];
-
-    const ITEMS = [];
-    const ITEMS_BY_ID = {};
-    function addItems(deck, type, rows) {
-      for (const r of rows) {
-        const it = type === 'word'
-          ? { en: r[0], ipa: r[1], pos: r[2], zh: r[3] }
-          : { en: r[0], zh: r[1] };
-        it.id = deck + ':' + type + ':' + it.en;
-        it.deck = deck;
-        it.type = type;
-        ITEMS.push(it);
-        ITEMS_BY_ID[it.id] = it;
-      }
-    }
-    addItems('ielts', 'word', IELTS_WORDS);
     addItems('ielts', 'phrase', IELTS_PHRASES);
     addItems('ielts', 'sentence', IELTS_SENTENCES);
-    addItems('toeic', 'word', TOEIC_WORDS);
     addItems('toeic', 'phrase', TOEIC_PHRASES);
     addItems('toeic', 'sentence', TOEIC_SENTENCES);
     // The letters a player actually types for an item: lower-case letters and digits only.
-    for (const it of ITEMS) it.keys = it.en.toLowerCase().replace(/[^a-z0-9]/g, '');
+    for (const it of ITEMS) {
+      it.keys = it.en.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!it.rank) it.rank = 99999;
+    }

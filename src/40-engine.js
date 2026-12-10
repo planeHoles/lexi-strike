@@ -7,7 +7,7 @@
     const FREEZE_COST = 6;
     const SCAN_COST = 4;
     const WAVE_SIZE = 6;
-    const STORE_KEY = 'lexi-strike/v1';
+    const STORE_KEY = 'lexi-strike/v2';
     const REDUCED = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
     const ease = (k) => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
@@ -25,7 +25,7 @@
     function defaultSave() {
       return {
         best: 0, plays: 0, streak: 0, day: '', mastery: {}, mistakes: {},
-        set: { deck: 'mix', types: { word: true, phrase: true, sentence: true }, sfx: true, voice: true, music: false },
+        set: { deck: 'mix', types: { word: true, phrase: true, sentence: true }, basic: false, sfx: true, voice: true, music: false },
       };
     }
     function loadSave() {
@@ -78,12 +78,20 @@
     function uiGet() { return UI.snap; }
     function uiSub(f) { UI.subs.add(f); return () => UI.subs.delete(f); }
     function poolFor(deck, types, drill) {
-      return ITEMS.filter((it) => (drill ? !!SAVE.mistakes[it.id] : (deck === 'mix' || it.deck === deck)) && types[it.type]);
+      const basic = !!(SAVE.set && SAVE.set.basic);
+      return ITEMS.filter((it) => {
+        if (!types[it.type]) return false;
+        if (drill) return !!SAVE.mistakes[it.id];
+        if (deck !== 'mix' && !(it.decks || [it.deck]).includes(deck)) return false;
+        // The 1,000 most frequent English words are data, but they are not exam material.
+        if (!basic && it.basic) return false;
+        return true;
+      });
     }
     function uiStats() {
       const set = SAVE.set;
       return {
-        deck: set.deck, types: Object.assign({}, set.types), sfx: set.sfx, voice: set.voice, music: set.music,
+        deck: set.deck, types: Object.assign({}, set.types), basic: !!set.basic, sfx: set.sfx, voice: set.voice, music: set.music,
         best: SAVE.best, streak: SAVE.streak, total: ITEMS.length,
         mastered: ITEMS.filter((it) => (SAVE.mastery[it.id] || 0) >= 3).length,
         mistakeCount: Object.keys(SAVE.mistakes).length,
@@ -94,6 +102,7 @@
     UI.snap = Object.assign({
       mode: 'title', score: 0, combo: 0, shield: MAX_SHIELD, level: 1, progress: 0, prompt: null, toast: null,
       banner: null, results: null, frozen: false, drill: false, scoreSeq: 0, freeze: 0, scan: 0, short: false, coach: false, lock: { state: 'idle', typed: '' },
+      failId: '', lab: null,
     }, uiStats());
 
     function limbY(x) {
@@ -172,6 +181,53 @@
       musicSync();
       uiSet({ mode: G.mode });
     }
+
+    // ───── Word Lab: the reinforcement card that opens on a miss ─────
+    function kinOf(it) {
+      if (it.type !== 'word' || it.en.length < 4) return [];
+      const stem = it.en.slice(0, Math.min(6, it.en.length - 1));
+      const out = [];
+      for (const o of ITEMS) {
+        if (o === it || o.type !== 'word' || !o.en.startsWith(stem)) continue;
+        out.push(o);
+        if (out.length >= 6) break;
+      }
+      return out.slice(0, 4).map((o) => o.en);
+    }
+    function openLab(it) {
+      if (!it || G.mode === 'lab') return;
+      G.labFrom = G.mode;
+      G.mode = 'lab';
+      G.ptr.down = false;
+      if (G.lock) unlock();
+      const letters = it.en.toLowerCase().replace(/[^a-z]/g, '').split('');
+      uiSet({
+        mode: 'lab',
+        lab: {
+          id: it.id, en: it.en, zh: it.zh, ipa: it.ipa || '', pos: it.pos || '',
+          rank: it.rank || 0, total: WORDS.length, type: it.type, decks: it.decks || [it.deck || 'ielts'],
+          ex: it.ex || '', exzh: it.exzh || '', def: it.def || '', forms: it.forms || '',
+          letters, kin: kinOf(it),
+        },
+      });
+      sfx.click();
+    }
+    function closeLab() {
+      if (G.mode !== 'lab') return;
+      const from = G.labFrom === 'playing' || G.labFrom === 'paused' ? 'playing' : (G.labFrom || 'title');
+      G.mode = from;
+      G.ptr.down = false;
+      uiSet({ mode: from });
+      if (from === 'playing') auResume();
+      musicSync();
+    }
+    // Passing the spelling challenge counts as a correct recall for spaced repetition.
+    function labResult(id, ok) {
+      const item = ITEMS_BY_ID[id];
+      if (!item) return;
+      if (ok) { recordResult(item, true); sfx.good(2); } else sfx.typo();
+      uiSet(Object.assign({}, uiStats()));
+    }
     function setActive(visible, focused) {
       G.visible = visible;
       G.focused = focused;
@@ -249,7 +305,22 @@
         return s;
       };
       const usable = (it) => it.id !== target.id && !similar(it, target) && !(strict && firsts.has(it.keys[0]));
-      let pool = run.pool.filter(usable).map((it) => [score(it), it]).sort((a, b) => b[0] - a[0]);
+      // The pool is 10k words deep, so score a random sample instead of sorting everything on every question.
+      const src = run.pool;
+      const cands = [];
+      const seen = new Set();
+      if (src.length <= 700) {
+        for (const it of src) if (usable(it)) { seen.add(it.id); cands.push([score(it), it]) }
+      } else {
+        for (let i = 0; i < 700; i++) {
+          const it = src[(Math.random() * src.length) | 0];
+          if (seen.has(it.id) || !usable(it)) continue;
+          seen.add(it.id);
+          cands.push([score(it), it]);
+        }
+      }
+      cands.sort((a, b) => b[0] - a[0]);
+      let pool = cands;
       if (pool.length < n) {
         const extra = ITEMS.filter((it) => usable(it) && !pool.some((p) => p[1] === it))
           .map((it) => [score(it) - 3, it]).sort((a, b) => b[0] - a[0]);
@@ -341,7 +412,7 @@
       G.asked++;
       run.recent.push(target.id);
       if (run.recent.length > 16) run.recent.shift();
-      uiSet({ prompt: { seq: G.pending.q.seq, id: target.id, type: target.type, deck: target.deck, zh: target.zh, pos: target.pos || '', ipa: target.ipa || '' }, short: false, coach: G.asked <= 2 && !run.drill, lock: { state: 'idle', typed: '' } });
+      uiSet({ prompt: { seq: G.pending.q.seq, id: target.id, type: target.type, deck: target.deck, decks: target.decks || [target.deck], zh: target.zh, pos: target.pos || '', ipa: target.ipa || '', rank: target.rank || 0 }, short: false, coach: G.asked <= 2 && !run.drill, lock: { state: 'idle', typed: '' } });
     }
     function spawnPending() {
       const p = G.pending;
@@ -585,7 +656,7 @@
         sfx.boom(false);
         killEnemy(e, 'bad');
         toast('wrong', e.it.en, e.it.zh, '', 1.7, q.target.en);
-        uiSet({ lock: { state: 'wrong', typed: '' } });
+        uiSet({ lock: { state: 'wrong', typed: '' }, failId: q.target.id });
         for (const o of G.enemies) if (o.isTarget && !o.dead) o.reveal = true;
         if (G.shield <= 0) {
           q.resolved = true;
@@ -610,6 +681,7 @@
       burn(e.x, ly);
       revealAnswer('breach');
       recordResult(q.target, false);
+      uiSet({ failId: q.target.id });
       G.nextQ = 1.5;
       if (G.shield <= 0) G.overT = 1.3;
       syncHud();
@@ -653,7 +725,7 @@
       }
       if (G.toastT > 0) { G.toastT -= dt; if (G.toastT <= 0) uiSet({ toast: null }); }
       if (G.bannerT > 0) { G.bannerT -= dt; if (G.bannerT <= 0) uiSet({ banner: null }); }
-      if (G.mode === 'paused') return;
+      if (G.mode === 'paused' || G.mode === 'lab') return;
       if (fx.intro < 1) fx.intro = Math.min(1, fx.intro + dt / 1.15);
       const boost = 1 + (1 - ease(fx.intro)) * 16;
       for (let i = 0; i < 3; i++) G.scroll[i] += SCROLL_SPEED[i] * boost * dt;
