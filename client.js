@@ -61,6 +61,7 @@ window.__ModuleLoader__.load({
         tipPart: '构词成分：与词根组合成词，含义随搭配变化。',
         labNoExample: '这个词暂时没有例句，先记住释义和词形。',
         labSkip: '回到战场', labDone: '强化完成', labPass: '✓ 记住了，掌握度 +1', labSpeak: '朗读',
+        labMastery: '掌握度 +1',
         labF3: '三单', labFp: '过去式', labFd: '过去分词', labFi: '现在分词',
         labFs: '复数', labFr: '比较级', labFt: '最高级',
       },
@@ -110,8 +111,9 @@ window.__ModuleLoader__.load({
         tipPron: 'Pronoun: watch case (subject / object) and the referent.',
         tipNum: 'Numeral: cardinal for quantity, ordinal for order.',
         tipPart: 'Word part: combines with roots; the meaning shifts with the partner.',
-        labNoExample: 'No example sentence for this word yet — lock in the meaning and forms.',
+        labNoExample: 'No example yet — lock in the meaning and forms.',
         labSkip: 'BACK TO BATTLE', labDone: 'LOCKED IN', labPass: '✓ Recalled — mastery +1', labSpeak: 'Speak',
+        labMastery: 'MASTERY +1',
         labF3: '3rd', labFp: 'past', labFd: 'pp.', labFi: '-ing',
         labFs: 'plural', labFr: 'comparative', labFt: 'superlative',
       },
@@ -30312,10 +30314,15 @@ zoom	move along very quickly`;
 .lx-lab-btn { pointer-events: auto; padding: 9px 15px; font: 700 11px/1 var(--display) !important; letter-spacing: .18em; color: var(--ink) !important; border: 1px solid rgba(130,150,184,.36) !important; background: rgba(8,16,32,.8) !important; }
 .lx-lab-btn.pri { color: #03121a !important; background: linear-gradient(180deg, #b6ffd6, #6dffb0) !important; border-color: transparent !important; }
 .lx-lab-btn:hover { border-color: var(--mint) !important; color: #fff !important; }
-.lx-lab-done { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(3,8,16,.95); backdrop-filter: blur(3px); animation: lx-fade .2s both; }
-.lx-lab-done div { text-align: center; animation: lx-pop .3s both; }
-.lx-lab-done b { display: block; font: 700 22px/1 var(--display); letter-spacing: .3em; color: var(--mint); text-shadow: 0 0 22px rgba(109,255,176,.7); }
-.lx-lab-done span { display: block; margin-top: 9px; font-size: 12px; color: #c9d8ea; }
+.lx-lab-done { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; background: rgba(3,8,16,.985); backdrop-filter: blur(5px); animation: lx-fade .18s both; }
+.lx-lab-done > div { display: flex; flex-direction: column; align-items: center; padding: 24px 26px 22px; background: radial-gradient(120% 80% at 50% 0%, rgba(109,255,176,.1), rgba(5,11,24,.96) 62%); border: 1px solid rgba(109,255,176,.3); box-shadow: 0 0 44px rgba(109,255,176,.12), inset 0 1px 0 rgba(255,255,255,.06); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); animation: lx-pop .34s both; }
+.lx-lab-done-ic { display: grid; place-items: center; width: 54px; height: 54px; color: var(--mint); border: 1px solid rgba(109,255,176,.6); border-radius: 50%; box-shadow: 0 0 30px rgba(109,255,176,.35), inset 0 0 22px rgba(109,255,176,.16); }
+.lx-lab-done-ic svg { width: 26px; height: 26px; }
+.lx-lab-done b { display: block; margin-top: 14px; font: 700 20px/1 var(--display); letter-spacing: .28em; color: var(--mint); text-shadow: 0 0 22px rgba(109,255,176,.7); }
+.lx-lab-done-word { margin-top: 13px; font: 700 26px/1.1 var(--mono); color: #fff; text-shadow: 0 0 20px rgba(61,242,255,.45); overflow-wrap: anywhere; }
+.lx-lab-done-zh { margin-top: 7px; font-size: 13px; line-height: 1.4; color: #c9d8ea; }
+.lx-lab-done-pill { margin-top: 13px; padding: 5px 10px; font: 700 10px/1 var(--display); letter-spacing: .18em; color: #03121a; background: var(--mint); }
+.lx-lab-done .lx-lab-btn { margin-top: 17px; }
 @container (max-width: 430px) {
   .lx-lab { padding: 10px 8px; }
   .lx-lab-card { padding: 13px 12px 12px; }
@@ -30497,7 +30504,7 @@ zoom	move along very quickly`;
           if (next >= lab.letters.length) {
             setDone(true);
             act.labPass(lab.id, true);
-            setTimeout(() => act.closeLab(), 1300);
+            setTimeout(() => act.closeLab(), 2600);
           }
         } else {
           setWrong(i);
@@ -30551,7 +30558,14 @@ zoom	move along very quickly`;
           h('div', { className: 'lx-lab-foot' },
             h('div', { className: 'lx-lab-hint' + (done ? ' ok' : '') }, done ? tr('labPass') : tr('labSpellHint')),
             h('button', { className: 'lx-lab-btn', onClick: () => act.closeLab() }, tr('labSkip'))),
-          done ? h('div', { className: 'lx-lab-done' }, h('div', null, h('b', null, tr('labDone')), h('span', null, lab.zh))) : null));
+          done ? h('div', { className: 'lx-lab-done' },
+            h('div', null,
+              h('span', { className: 'lx-lab-done-ic' }, h(Icon, { d: ICON.check })),
+              h('b', null, tr('labDone')),
+              h('span', { className: 'lx-lab-done-word' }, lab.en),
+              h('span', { className: 'lx-lab-done-zh' }, lab.zh),
+              h('span', { className: 'lx-lab-done-pill' }, tr('labMastery')),
+              h('button', { className: 'lx-lab-btn pri', onClick: () => act.closeLab() }, tr('labSkip')))) : null));
     }
     function Pause({ snap, act }) {
       return h('div', { className: 'lx-overlay dim' },
