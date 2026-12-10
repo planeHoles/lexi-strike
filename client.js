@@ -28254,6 +28254,8 @@ zoom	move along very quickly`;
     const SCAN_COST = 4;
     const WAVE_SIZE = 6;
     const STORE_KEY = 'lexi-strike/v2';
+    // Slowest word in the corpus: the denominator for the frequency percentile shown in the lab.
+    const MAX_RANK = WORDS.reduce((m, w) => Math.max(m, w.rank || 0), 1);
     const REDUCED = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
     const ease = (k) => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
@@ -28451,7 +28453,7 @@ zoom	move along very quickly`;
         mode: 'lab',
         lab: {
           id: it.id, en: it.en, zh: it.zh, ipa: it.ipa || '', pos: it.pos || '',
-          rank: it.rank || 0, total: WORDS.length, type: it.type, decks: it.decks || [it.deck || 'ielts'],
+          rank: it.rank || 0, total: WORDS.length, maxRank: MAX_RANK, type: it.type, decks: it.decks || [it.deck || 'ielts'],
           ex: it.ex || '', exzh: it.exzh || '', def: it.def || '', forms: it.forms || '',
           letters, kin: kinOf(it),
         },
@@ -30321,7 +30323,7 @@ zoom	move along very quickly`;
 .lx-lab-done b { display: block; margin-top: 14px; font: 700 20px/1 var(--display); letter-spacing: .28em; color: var(--mint); text-shadow: 0 0 22px rgba(109,255,176,.7); }
 .lx-lab-done-word { margin-top: 13px; font: 700 26px/1.1 var(--mono); color: #fff; text-shadow: 0 0 20px rgba(61,242,255,.45); overflow-wrap: anywhere; }
 .lx-lab-done-zh { margin-top: 7px; font-size: 13px; line-height: 1.4; color: #c9d8ea; }
-.lx-lab-done-pill { margin-top: 13px; padding: 5px 10px; font: 700 10px/1 var(--display); letter-spacing: .18em; color: #03121a; background: var(--mint); }
+.lx-lab-done-pill { margin-top: 13px; padding: 5px 10px; font: 700 10px/1 var(--display); letter-spacing: .18em; color: var(--mint); background: rgba(109,255,176,.1); border: 1px solid rgba(109,255,176,.42); }
 .lx-lab-done .lx-lab-btn { margin-top: 17px; }
 @container (max-width: 430px) {
   .lx-lab { padding: 10px 8px; }
@@ -30489,8 +30491,9 @@ zoom	move along very quickly`;
         const i = pair.indexOf(':');
         return { k: pair.slice(0, i), v: pair.slice(i + 1) };
       });
-      const rankPct = lab.rank && lab.total ? clamp(Math.round(100 - (Math.min(lab.rank, lab.total) / lab.total) * 100), 3, 100) : (lab.rank ? 100 : 0);
-      const rankTop = lab.rank && lab.total ? Math.min(100, (lab.rank / lab.total) * 100) : 0;
+      const denom = lab.maxRank || lab.total || 0;
+      const rankPct = lab.rank && denom ? clamp(Math.round(100 - (lab.rank / denom) * 100), 3, 100) : (lab.rank ? 100 : 0);
+      const rankTop = lab.rank && denom ? Math.min(100, (lab.rank / denom) * 100) : 0;
       const topTxt = rankTop < 10 ? rankTop.toFixed(1) : String(Math.round(rankTop));
       const tap = (tile, i) => {
         if (used[i] || done) return;
@@ -30526,7 +30529,7 @@ zoom	move along very quickly`;
             h('span', null, tr('labRank')),
             h('span', { className: 'lx-lab-bar', title: '#' + lab.rank + (lab.total ? ' / ' + lab.total : '') }, h('i', { style: { width: rankPct + '%' } })),
             h('span', { className: 'lx-lab-num' }, '#' + lab.rank),
-            lab.total && lab.rank <= lab.total ? h('span', { className: 'lx-lab-pct' }, tr('labPct', { n: topTxt })) : null) : null,
+            denom ? h('span', { className: 'lx-lab-pct' }, tr('labPct', { n: topTxt })) : null) : null,
           h('div', { className: 'lx-lab-sec' },
             h('div', { className: 'lx-lab-h' }, tr('labMeaning')),
             h('div', { className: 'lx-lab-p' }, lab.def || posTip(lab.pos)),

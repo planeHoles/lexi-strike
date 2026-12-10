@@ -8,6 +8,8 @@
     const SCAN_COST = 4;
     const WAVE_SIZE = 6;
     const STORE_KEY = 'lexi-strike/v2';
+    // Slowest word in the corpus: the denominator for the frequency percentile shown in the lab.
+    const MAX_RANK = WORDS.reduce((m, w) => Math.max(m, w.rank || 0), 1);
     const REDUCED = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
     const ease = (k) => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
@@ -205,7 +207,7 @@
         mode: 'lab',
         lab: {
           id: it.id, en: it.en, zh: it.zh, ipa: it.ipa || '', pos: it.pos || '',
-          rank: it.rank || 0, total: WORDS.length, type: it.type, decks: it.decks || [it.deck || 'ielts'],
+          rank: it.rank || 0, total: WORDS.length, maxRank: MAX_RANK, type: it.type, decks: it.decks || [it.deck || 'ielts'],
           ex: it.ex || '', exzh: it.exzh || '', def: it.def || '', forms: it.forms || '',
           letters, kin: kinOf(it),
         },
